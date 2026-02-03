@@ -8,15 +8,16 @@ import org.junit.runners.Parameterized;
 import java.util.Arrays;
 import java.util.Collection;
 import general.CredentialGenerator;
+import steps.OrderSteps;
 
 @RunWith(Parameterized.class)
-public class OrderTest {
+public class OrderCreateTest {
 
     private final OrderSteps steps = new OrderSteps();
 
     private final OrderRequest order;
 
-    public OrderTest(OrderRequest order) {
+    public OrderCreateTest(OrderRequest order) {
         this.order = order;
     }
 
@@ -28,17 +29,17 @@ public class OrderTest {
                         "Шуман",
                         "ул. Мелодийная, 15",
                         "1",
-                        "+79991234567",
+                        "+70000000001",
                         1,
                         CredentialGenerator.getRandomDate(),
                         "Хотела бы прокатиться в стильно-пижамном костюме!",
-                        new String[]{"BLACK"}),
+                        new String[]{"GREY", "BLACK"}),
                 new OrderRequest(
                         "Фанни",
                         "Мендельсон",
                         "пр-т Композиторский, 27",
                         "2",
-                        "+79997654321",
+                        "+70000000002",
                         2,
                         CredentialGenerator.getRandomDate(),
                         "Пожалуйста, проложите маршрут через волшебный лес!",
@@ -47,19 +48,19 @@ public class OrderTest {
                         "Лили",
                         "Буланже",
                         "ул. Лунной Симфонии, 42",
-                        "2",
-                        "+79997654321",
+                        "3",
+                        "+70000000003",
                         2,
                         CredentialGenerator.getRandomDate(),
                         "Не забудьте, что я планирую заехать на базу инопланетян!",
-                        new String[]{"GREY", "BLACK"}),
+                        new String[]{"BLACK"}),
                 new OrderRequest(
                         "Эсмеральда",
                         "Омни",
                         "пер. Искусств, 9",
                         "3",
-                        "+79990001122",
-                        3,
+                        "+70000000004",
+                        4,
                         CredentialGenerator.getRandomDate(),
                         "",
                         new String[]{})
@@ -69,6 +70,6 @@ public class OrderTest {
     @Test
     @Description("создание заказов")
     public void orderCreate(){
-        steps.createOrder(order).checkOrderResponse();
+        steps.createOrder(order).checkOrder();
     }
 }

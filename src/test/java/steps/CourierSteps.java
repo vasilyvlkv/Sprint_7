@@ -1,4 +1,4 @@
-package tests;
+package steps;
 
 import courier.*;
 import general.ResponseMessage;
@@ -28,34 +28,34 @@ public class CourierSteps {
         return response.extract().statusCode();
     }
 
-    public Integer checkCreate() {
+    public void checkCreate() {
         response.assertThat().statusCode(SC_CREATED);
-        CourierResponse createCourierResponseFromApi = response.extract().body().as(CourierResponse.class);
-        assertTrue("Ответ сервера должен содержать ok=true", createCourierResponseFromApi.isOk());
-        return response.extract().statusCode();
+        CourierResponse courier = response.extract().body().as(CourierResponse.class);
+        assertTrue("Ответ сервера должен содержать ok=true", courier.isOk());
+        //return response.extract().statusCode();
     }
 
     public CourierSteps deleteCourier(CourierId courierId, Integer id) {
-        response = api.deleteCourierResponse(courierId, id).then();
+        response = api.deleteCourier(courierId, id).then();
         return this;
     }
 
-    public Integer checkResponseMessage(ResponseMessage expectedError, int statusCode) {
+    public void checkResponseMessage(ResponseMessage expectedError, int statusCode) {
         response.assertThat().statusCode(statusCode);
-        ResponseMessage errorResponseFromApi = response.extract().body().as(ResponseMessage.class);
-        assertEquals(errorMessageTemp + expectedError.getMessage(), expectedError.getMessage(), errorResponseFromApi.getMessage());
-        return response.extract().statusCode();
+        ResponseMessage courier = response.extract().body().as(ResponseMessage.class);
+        assertEquals(errorMessageTemp + expectedError.getMessage(), expectedError.getMessage(), courier.getMessage());
+        //return response.extract().statusCode();
     }
 
-    public CourierSteps checkDelete() {
+    public void checkDelete() {
         response.assertThat().statusCode(SC_OK);
-        CourierResponse deleteCourierFromApi = response.extract().body().as(CourierResponse.class);
-        assertTrue("Ответ сервера должен содержать ok=true", deleteCourierFromApi.isOk());
-        return this;
+        CourierResponse courier = response.extract().body().as(CourierResponse.class);
+        assertTrue("Ответ сервера должен содержать ok=true", courier.isOk());
+        //return this;
     }
 
     public CourierSteps getLogin(LoginRequest login) {
-        response = api.getLoginCourierResponse(login).then();
+        response = api.getLogin(login).then();
         return this;
     }
 
