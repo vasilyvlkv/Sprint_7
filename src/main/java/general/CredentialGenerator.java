@@ -11,6 +11,7 @@ public class CredentialGenerator {
     private static final String NUMBERS = "0123456789";
     private static final String ALL_CHARACTERS = LETTERS + NUMBERS;
     private static final int DEFAULT = 16;
+    private static final int MINIMUM = 8;
 
     // Метод для генерации случайной строки стандартной длины
     public static String getRandomString() {
@@ -19,6 +20,19 @@ public class CredentialGenerator {
         String characterSet = ALL_CHARACTERS;
 
         for (int i = 0; i < DEFAULT; i++) {
+            sb.append(characterSet.charAt(random.nextInt(characterSet.length())));
+        }
+
+        return sb.toString();
+    }
+
+    // Метод для генерации случайной строки минимальной длины
+    public static String getRandomShortString() {
+        StringBuilder sb = new StringBuilder();
+        SecureRandom random = new SecureRandom();
+        String characterSet = ALL_CHARACTERS;
+
+        for (int i = 0; i < MINIMUM; i++) {
             sb.append(characterSet.charAt(random.nextInt(characterSet.length())));
         }
 
