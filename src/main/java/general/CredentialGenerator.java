@@ -28,8 +28,8 @@ public class CredentialGenerator {
 
     // Метод для генерации случайной строки минимальной длины
     public static String getRandomShortString() {
-        StringBuilder sb = new StringBuilder();
-        SecureRandom random = new SecureRandom();
+        //StringBuilder sb = new StringBuilder();
+        //SecureRandom random = new SecureRandom();
         String characterSet = ALL_CHARACTERS;
 
         for (int i = 0; i < MINIMUM; i++) {
